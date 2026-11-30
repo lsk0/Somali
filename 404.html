@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Madasha Waqooyi Bari — Northeast State Forum</title>
+<meta name="description" content="News, government notices and discussion from Waqooyi Bari and Federal Somalia." />
+<meta name="theme-color" content="#943e34" />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./logo.svg" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="min-h-screen bg-background pb-24 font-sans text-foreground sm:pb-0">
+  <header class="sticky top-0 z-20 border-b border-line bg-mast/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
+      <img src="./logo.svg" alt="Madasha Waqooyi Bari logo" class="h-11 w-11 shrink-0 rounded-full shadow-sm ring-2 ring-gold sm:h-14 sm:w-14" />
+      <div class="min-w-0 flex-1">
+        <h1 class="truncate font-display text-lg font-extrabold leading-tight sm:text-2xl">Madasha Waqooyi Bari</h1>
+        <p class="truncate text-xs text-muted-ink sm:text-sm">Northeast State Forum · News &amp; Discussion</p>
+      </div>
+      <span id="date" class="hidden shrink-0 rounded-full border border-line bg-card px-3 py-1 text-xs text-muted-ink sm:block"></span>
+    </div>
+    <nav id="toptabs" class="mx-auto hidden max-w-6xl gap-1 px-4 sm:flex"></nav>
+  </header>
+  <main class="mx-auto max-w-6xl px-4 py-5">
+    <section class="mb-5 overflow-hidden rounded-2xl bg-accent-red p-5 text-primary-foreground shadow-md sm:p-7">
+      <p id="tablabel" class="text-xs font-semibold uppercase tracking-widest text-gold"></p>
+      <h2 class="mt-1 font-display text-2xl font-extrabold sm:text-3xl">Wararka ugu dambeeyay</h2>
+      <p class="mt-1 text-sm opacity-85">Latest from Waqooyi Bari and across Somalia.</p>
+    </section>
+    <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <input id="q" class="w-full rounded-xl border border-line bg-card px-4 py-3 text-sm shadow-xs outline-hidden focus:ring-2 focus:ring-accent-red/40" placeholder="Search sources or headlines…" />
+      <div id="areas" class="flex shrink-0 rounded-xl border border-line bg-card p-1"></div>
+    </div>
+    <div class="mb-5 flex flex-wrap items-center gap-2 text-sm">
+      <button id="compact" class="rounded-full border border-line bg-card px-4 py-1.5 font-medium">Full view</button>
+      <label class="flex cursor-pointer items-center gap-2 rounded-full border border-line bg-card px-4 py-1.5">
+        <input id="hide" type="checkbox" class="accent-accent-red" /> Hide political articles
+      </label>
+    </div>
+    <section id="list" class="grid grid-cols-1 gap-4 md:grid-cols-2"></section>
+    <footer class="py-8 text-center text-xs text-muted-ink">Headlines come live from each publisher's feed and link to the original story.</footer>
+  </main>
+  <nav id="bottomtabs" class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-mast/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md sm:hidden"></nav>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>

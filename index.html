@@ -1,12 +1,53 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Madasha Waqooyi Bari — Northeast State Forum</title><link rel="icon" type="image/svg+xml" href="favicon.svg"><style>
-:root{--bg:#f5efdf;--card:#fffdf5;--line:#ded6c3;--accent:#943e34;--ink:#292820;--muted:#776f60}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}.page{max-width:1150px;margin:auto;padding:20px}.mast{background:#fbf6e9;border:1px solid var(--line);padding:18px;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:12px}.logo{width:58px;height:58px;object-fit:contain;border-radius:50%;flex:none}h1{font-size:28px;margin:0}.tag{font-size:13px;color:var(--muted);margin-top:5px}.nav,.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}.nav button,.toolbar button{border:1px solid var(--line);background:#fbf6e9;padding:10px 14px;cursor:pointer;color:var(--ink)}button.active{background:var(--accent);color:white}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:var(--card);border:1px solid var(--line);padding:16px}.card h2{font-size:18px;border-bottom:2px solid #e5ddca;padding-bottom:9px;margin:0 0 8px}.item{display:flex;gap:9px;border-bottom:1px solid #e8e1d0;padding:9px 2px;font-size:13px}.arrow{color:var(--accent)}.time{margin-left:auto;color:var(--muted);white-space:nowrap;font-size:11px}.search{width:100%;padding:12px;margin:0 0 15px;border:1px solid var(--line);background:#fffdf6}footer{text-align:center;color:var(--muted);padding:22px;font-size:12px}.compact .card{padding:12px}.compact .item{padding:6px}@media(max-width:650px){.page{padding:10px}.grid{grid-template-columns:1fr}.mast{padding:12px}.date{display:none}}
-</style></head><body><main class="page"><header class="mast"><div class="brand"><img class="logo" src="logo.svg" alt="Madasha Waqooyi Bari logo"><div><h1>Madasha Waqooyi Bari — Northeast State Forum</h1><div class="tag">Madasha Waqooyi Bari — Northeast State Forum</div></div></div><div id="date" class="date"></div></header>
-<nav class="nav"><button class="active" data-tab="news">News</button><button data-tab="reddit">X (Twitter)</button><button data-tab="government">Government</button><button data-tab="local">Waqooyi Bari</button></nav>
-<div class="toolbar" id="news-subbar"><button class="active" data-area="waqooyi-bari">Waqooyi Bari</button><button data-area="federaal">Federaalka</button></div><div class="toolbar" id="options-bar"><button id="compact">Full / Compact</button><label><input id="hide" type="checkbox"> Hide political articles</label></div><input class="search" id="search" placeholder="Search sources or headlines…"><section class="grid" id="grid"></section><footer>Template preview • Sample headlines only, not live news. Publisher links and feeds will be connected when supplied.</footer></main>
-<script>
-const sources=[["BBC Somali","federaal","news",false],["VOA Somali","federaal","news",false],["Hiiraan Online","federaal","news",true],["Garowe Online","federaal","news",true],["Puntland Post","federaal","news",true],["Goobjoog News","federaal","news",false],["Waqooyi Bari Local News","waqooyi-bari","news",false],["Sool Regional Updates","waqooyi-bari","news",true],["Government & Public Notices","waqooyi-bari","government",true],["Federaal Government","federaal","government",true],["X (Twitter) — Somalia","federaal","reddit",false],["X (Twitter) — Horn of Africa","federaal","reddit",false],["Waqooyi Bari Community","waqooyi-bari","local",false]];
-const headlines=["Wararka ugu dambeeyay iyo warbixinno","Warar ka imanaya gobolka iyo dalka","Dhacdooyinka maanta iyo xog cusub"];let tab="news",area="waqooyi-bari",compact=true;
-document.getElementById("date").textContent=new Intl.DateTimeFormat("en-CA",{dateStyle:"medium"}).format(new Date());
-function render(){let q=document.getElementById("search").value.toLowerCase(),hide=document.getElementById("hide").checked;let list=sources.filter(s=>s[1]===area&&s[2]===tab&&(!hide||!s[3])&&s[0].toLowerCase().includes(q));let grid=document.getElementById("grid");grid.innerHTML="";if(!list.length){grid.innerHTML="<article class='card'>No sources in this section yet. We'll connect publisher URLs and feeds later.</article>";return;}list.forEach(s=>{let c=document.createElement("article");c.className="card";let h=document.createElement("h2");h.textContent=s[0];c.append(h);headlines.forEach(txt=>{let row=document.createElement("div");row.className="item";row.innerHTML='<span class="arrow">↗</span><span>'+txt+'</span><span class="time">—</span>';c.append(row)});let more=document.createElement("small");more.textContent="More from "+s[0];more.style.color="#943e34";c.append(more);grid.append(c)});}
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("news-subbar").style.display=tab==="news"?"flex":"none";render()});document.querySelectorAll("[data-area]").forEach(b=>b.onclick=()=>{area=b.dataset.area;document.querySelectorAll("[data-area]").forEach(x=>x.classList.toggle("active",x===b));render()});document.getElementById("compact").onclick=()=>{compact=!compact;document.body.classList.toggle("compact",compact)};document.getElementById("hide").onchange=render;document.getElementById("search").oninput=render;document.body.classList.add("compact");render();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Madasha Waqooyi Bari — Northeast State Forum</title>
+<meta name="description" content="News, government notices and discussion from Waqooyi Bari and Federal Somalia." />
+<meta name="theme-color" content="#943e34" />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./logo.svg" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="min-h-screen bg-background pb-24 font-sans text-foreground sm:pb-0">
+  <header class="sticky top-0 z-20 border-b border-line bg-mast/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
+      <img src="./logo.svg" alt="Madasha Waqooyi Bari logo" class="h-11 w-11 shrink-0 rounded-full shadow-sm ring-2 ring-gold sm:h-14 sm:w-14" />
+      <div class="min-w-0 flex-1">
+        <h1 class="truncate font-display text-lg font-extrabold leading-tight sm:text-2xl">Madasha Waqooyi Bari</h1>
+        <p class="truncate text-xs text-muted-ink sm:text-sm">Northeast State Forum · News &amp; Discussion</p>
+      </div>
+      <span id="date" class="hidden shrink-0 rounded-full border border-line bg-card px-3 py-1 text-xs text-muted-ink sm:block"></span>
+    </div>
+    <nav id="toptabs" class="mx-auto hidden max-w-6xl gap-1 px-4 sm:flex"></nav>
+  </header>
+  <main class="mx-auto max-w-6xl px-4 py-5">
+    <section class="mb-5 overflow-hidden rounded-2xl bg-accent-red p-5 text-primary-foreground shadow-md sm:p-7">
+      <p id="tablabel" class="text-xs font-semibold uppercase tracking-widest text-gold"></p>
+      <h2 class="mt-1 font-display text-2xl font-extrabold sm:text-3xl">Wararka ugu dambeeyay</h2>
+      <p class="mt-1 text-sm opacity-85">Latest from Waqooyi Bari and across Somalia.</p>
+    </section>
+    <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <input id="q" class="w-full rounded-xl border border-line bg-card px-4 py-3 text-sm shadow-xs outline-hidden focus:ring-2 focus:ring-accent-red/40" placeholder="Search sources or headlines…" />
+      <div id="areas" class="flex shrink-0 rounded-xl border border-line bg-card p-1"></div>
+    </div>
+    <div class="mb-5 flex flex-wrap items-center gap-2 text-sm">
+      <button id="compact" class="rounded-full border border-line bg-card px-4 py-1.5 font-medium">Full view</button>
+      <label class="flex cursor-pointer items-center gap-2 rounded-full border border-line bg-card px-4 py-1.5">
+        <input id="hide" type="checkbox" class="accent-accent-red" /> Hide political articles
+      </label>
+    </div>
+    <section id="list" class="grid grid-cols-1 gap-4 md:grid-cols-2"></section>
+    <footer class="py-8 text-center text-xs text-muted-ink">Headlines come live from each publisher's feed and link to the original story.</footer>
+  </main>
+  <nav id="bottomtabs" class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-mast/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md sm:hidden"></nav>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>
